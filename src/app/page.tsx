@@ -1,3 +1,4 @@
+import Preloader from "@/components/Preloader";
 import Navbar from "./sections/Navbar";
 import Hero from "./sections/Hero";
 import About from "./sections/About";
@@ -9,6 +10,7 @@ import Footer from "./sections/Footer";
 export default function Home() {
   return (
     <>
+      <Preloader />
       <Navbar />
       <main>
         <Hero />

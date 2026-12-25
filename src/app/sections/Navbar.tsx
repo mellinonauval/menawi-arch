@@ -16,6 +16,19 @@ function Bars({ close = false }: { close?: boolean }) {
   );
 }
 
+/** Logo with the studio's name beside it. The first line shares its baseline with the menu. */
+function Brand({ className = "" }: { className?: string }) {
+  return (
+    <span className={`flex items-start gap-4 ${className}`}>
+      <Logo className="h-14 w-auto shrink-0" />
+      <span className="pt-1 leading-[1.3]">
+        <span className="block font-semibold">Menawi Art</span>
+        <span className="block">Architecture studio</span>
+      </span>
+    </span>
+  );
+}
+
 const spots = ["col-start-9", "col-start-10", "col-start-11", "col-start-12"];
 
 /** The bar itself. The white copy over the photo is the same markup without the links. */
@@ -23,14 +36,14 @@ function Bar({ copy = false, onMenu }: { copy?: boolean; onMenu?: () => void }) 
   return (
     <div className="grid-page items-start py-5">
       {copy ? (
-        <Logo className="col-span-6 h-14 w-auto md:col-span-3" />
+        <Brand className="col-span-9 md:col-span-5" />
       ) : (
-        <Link href="/#top" aria-label="Menawi Art, home" className="col-span-6 w-fit md:col-span-3">
-          <Logo className="h-14 w-auto" />
+        <Link href="/#top" aria-label="Menawi Art, home" className="col-span-9 w-fit md:col-span-5">
+          <Brand />
         </Link>
       )}
       {menu.map((m, i) => (
-        <span key={m.href} className={`row-start-1 max-md:hidden ${spots[i]}`}>
+        <span key={m.href} className={`row-start-1 max-lg:hidden ${spots[i]}`}>
           {copy ? (
             <span className="block py-1">{m.name}</span>
           ) : (
@@ -40,7 +53,7 @@ function Bar({ copy = false, onMenu }: { copy?: boolean; onMenu?: () => void }) 
           )}
         </span>
       ))}
-      <span className="col-span-6 justify-self-end md:hidden">
+      <span className="col-span-3 col-start-10 justify-self-end lg:hidden">
         {copy ? (
           <Bars />
         ) : (
@@ -53,12 +66,13 @@ function Bar({ copy = false, onMenu }: { copy?: boolean; onMenu?: () => void }) 
   );
 }
 
-type Under = "split" | "paper" | "photo" | "night";
+type Under = "split" | "paper" | "photo" | "night" | "none";
 const look: Record<Under, string> = {
   split: "text-ink",
   paper: "bg-paper text-ink",
   photo: "text-white",
   night: "bg-night text-white",
+  none: "text-white",
 };
 
 export default function Navbar() {
@@ -67,9 +81,10 @@ export default function Navbar() {
 
   useEffect(() => {
     let last = scrollY;
-    const onScroll = () => {
+    let raf = 0;
+    const read = () => {
+      raf = 0;
       const y = scrollY;
-      document.documentElement.style.setProperty("--sy", `${y}px`);
       let under: Under = "split";
       document.querySelectorAll<HTMLElement>("[data-nav]").forEach((s) => {
         if (s.getBoundingClientRect().top < 48) under = s.dataset.nav as Under;
@@ -77,13 +92,21 @@ export default function Navbar() {
       const move = y - last;
       last = y;
       setState((s) => {
-        const hidden = y < 80 ? false : under === "split" || move > 2 ? true : move < -2 ? false : s.hidden;
+        const hidden = y < 80 ? false : under === "split" || under === "none" || move > 2 ? true : move < -2 ? false : s.hidden;
         return s.under === under && s.hidden === hidden ? s : { under, hidden };
       });
     };
+    const onScroll = () => {
+      document.documentElement.style.setProperty("--sy", `${scrollY}px`);
+      // One frame later, once the sections have said what they are showing.
+      if (!raf) raf = requestAnimationFrame(() => (raf = requestAnimationFrame(read)));
+    };
     onScroll();
     addEventListener("scroll", onScroll, { passive: true });
-    return () => removeEventListener("scroll", onScroll);
+    return () => {
+      cancelAnimationFrame(raf);
+      removeEventListener("scroll", onScroll);
+    };
   }, []);
 
   const slide = (to: number, done?: () => void) =>
@@ -124,11 +147,11 @@ export default function Navbar() {
       >
         <div className="flex h-full flex-col">
           <div className="grid-page items-start py-5">
-            <Logo className="col-span-6 h-14 w-auto" />
+            <Brand className="col-span-9" />
             <button
               type="button"
               suppressHydrationWarning
-              className="col-span-6 justify-self-end"
+              className="col-span-3 justify-self-end"
               onClick={close}
               aria-label="Close menu"
             >

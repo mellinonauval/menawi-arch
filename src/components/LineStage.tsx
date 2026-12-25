@@ -5,7 +5,8 @@ import Image from "next/image";
 import gsap from "gsap";
 import RedLine from "./RedLine";
 
-const REST = 0.46;
+/** Where the line rests, as a share of the window. The preloader ends on the same spot. */
+export const REST = 0.46;
 
 /**
  * A full window holding one place twice: drawn on the left of the red line, built on the right.
@@ -41,7 +42,12 @@ export default function LineStage({
 
   useEffect(() => {
     const l = line.current;
-    if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    const ready = () => void (busy.current = false);
+    if (document.documentElement.classList.contains("loading")) {
+      // The preloader draws the line itself and opens onto it, so it has to be in place already.
+      paint();
+      addEventListener("menawi:open", ready, { once: true });
+    } else if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
       paint();
       busy.current = false;
     } else {
@@ -54,12 +60,13 @@ export default function LineStage({
         delay: 0.6,
         ease: "expo.inOut",
         onUpdate: paint,
-        onComplete: () => void (busy.current = false),
+        onComplete: ready,
       });
     }
     addEventListener("resize", paint);
     return () => {
       removeEventListener("resize", paint);
+      removeEventListener("menawi:open", ready);
       gsap.killTweensOf(l);
     };
   }, [paint]);
@@ -80,8 +87,8 @@ export default function LineStage({
       }}
     >
       <Image src={drawing} alt="" fill sizes="100vw" priority draggable={false} className="object-cover" />
-      <div className="absolute inset-0 bg-linear-to-t from-paper from-8% via-paper/70 via-32% to-transparent to-62%" />
-      <div className="absolute inset-x-0 top-0 h-64 bg-linear-to-b from-paper from-15% md:h-36 to-transparent" />
+      <div className="absolute inset-0 bg-linear-to-t from-paper from-4% via-paper/55 via-26% to-transparent to-50%" />
+      <div className="absolute inset-x-0 top-0 h-36 bg-linear-to-b from-paper to-transparent" />
       <div className="text-ink">{ink}</div>
 
       <div className="built pointer-events-none absolute inset-0 text-white">

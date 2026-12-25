@@ -61,6 +61,9 @@ export default function Portofolio() {
         const visible = t > 0.1 && t < 1.95;
         drawn[i - 1].style.visibility = built[i - 1].style.visibility = visible ? "visible" : "hidden";
       }
+      // The bar would sit on two pages at once while the next one is being drawn.
+      const f = u % 1;
+      el.dataset.nav = f > 0.1 && f < 0.9 ? "none" : "photo";
       setActive(Math.min(N - 1, Math.floor(u + 0.35)));
     };
     const wake = () => {
@@ -101,7 +104,7 @@ export default function Portofolio() {
             {i > 0 && (
               <div data-drawn className="built invisible absolute inset-0 text-ink" aria-hidden="true">
                 <Image src={p.drawing} alt="" fill sizes="100vw" className="object-cover" />
-                <div className="absolute inset-0 bg-linear-to-t from-paper from-8% via-paper/75 via-32% to-transparent to-62%" />
+                <div className="absolute inset-0 bg-linear-to-t from-paper from-6% via-paper/65 via-28% to-transparent to-52%" />
                 <Words project={p} />
               </div>
             )}

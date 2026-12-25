@@ -54,14 +54,7 @@ button:not(:disabled) {
   padding-inline: var(--gutter);
 }
 
-/* Three sizes only: wordmark, title, lead. Everything else is body. */
-.wordmark {
-  font-size: 20.6vw;
-  line-height: 0.76;
-  letter-spacing: -0.062em;
-  margin-left: -0.055em;
-  white-space: nowrap;
-}
+/* Two sizes only: title and lead. Everything else is body. */
 .title {
   font-size: clamp(2.9rem, 8.2vw, 10rem);
   line-height: 0.95;
@@ -73,12 +66,6 @@ button:not(:disabled) {
   line-height: 1.14;
   letter-spacing: -0.034em;
   text-wrap: pretty;
-}
-@media (max-width: 767px) {
-  .wordmark {
-    font-size: 29.4vw;
-    line-height: 0.8;
-  }
 }
 
 /* Text link: the rule leaves and comes back in the direction of reading. */
@@ -145,6 +132,59 @@ button:not(:disabled) {
   filter: drop-shadow(0 0 3px #fff) drop-shadow(0 0 5px #fff);
 }
 
+/* ---------- Pen cursor ---------- */
+
+/* Set by PenCursor once the pen is drawn. Fields and the menu keep the system cursor. */
+html.pen,
+html.pen body *:not(input, textarea, select, option, dialog, dialog *) {
+  cursor: none !important;
+}
+
+/* ---------- Preloader ---------- */
+
+.preloader {
+  display: none;
+}
+html.loading {
+  overflow: hidden;
+  scrollbar-gutter: stable;
+}
+html.loading .preloader {
+  display: block;
+  position: fixed;
+  inset: 0;
+  z-index: 45;
+  touch-action: none;
+}
+/* Two sheets of paper meeting on the red line. --d: how far they have slid apart. */
+.preloader-sheet {
+  position: absolute;
+  inset: 0;
+  background: var(--color-paper);
+}
+.preloader-sheet:first-child {
+  clip-path: polygon(
+    0 0,
+    calc(var(--px) + var(--s) - var(--d) + 1px) 0,
+    calc(var(--px) - var(--s) - var(--d) + 1px) 100%,
+    0 100%
+  );
+}
+.preloader-sheet:nth-child(2) {
+  clip-path: polygon(
+    calc(var(--px) + var(--s) + var(--d)) 0,
+    200vw 0,
+    200vw 100%,
+    calc(var(--px) - var(--s) + var(--d)) 100%
+  );
+}
+.preloader .mark {
+  --p: 0;
+}
+.preloader .mark-rules {
+  opacity: clamp(0, (var(--p) - 0.08) * 5, 1);
+}
+
 /* ---------- Header ---------- */
 
 .site-header {
@@ -177,6 +217,26 @@ button:not(:disabled) {
 
 .reel-photo img {
   transform: scale(calc(1 + var(--z, 0) * 0.09));
+}
+
+/* ---------- Footer mark ---------- */
+
+.mark {
+  --p: 1;
+  overflow: visible;
+}
+.mark mask path {
+  fill: none;
+  stroke: #fff;
+  stroke-width: 28;
+  stroke-dasharray: 1 2;
+  stroke-dashoffset: calc(1.02 - 1.02 * clamp(0, (var(--p) - var(--at)) / var(--len), 1));
+}
+.mark-rules path {
+  fill: none;
+  stroke: var(--color-graphite);
+  stroke-width: 1;
+  opacity: 0.28;
 }
 
 /* ---------- Contact ---------- */

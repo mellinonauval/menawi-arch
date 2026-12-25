@@ -29,7 +29,7 @@ export const projects: Project[] = [
     description:
       "The most important material we design with is light. A glass gallery turns around one tree, so every room reads the hour from its shadow.",
     image: "/images/Projects/Project1.jpg",
-    drawing: "/images/Projects/Project1-drawing.webp",
+    drawing: "/images/Projects/Project1-pencil.webp",
     alt: "Gravel courtyard with a red maple beside a tall glass gallery",
     details: [
       { x: 18, y: 30, zoom: 2.1, alt: "Red maple leaves lit by low sun against a dark wall" },
@@ -44,7 +44,7 @@ export const projects: Project[] = [
     description:
       "One window does the lighting. Walls, floor and ceiling go dark so the arch and the green beside it carry the room.",
     image: "/images/Projects/Project2.jpg",
-    drawing: "/images/Projects/Project2-drawing.webp",
+    drawing: "/images/Projects/Project2-sketch.webp",
     alt: "Dark room with an arched window, a teal cabinet and a potted fig tree",
     details: [
       { x: 88, y: 42, zoom: 2.0, alt: "Arched window with a fig tree in front of it" },
@@ -59,7 +59,7 @@ export const projects: Project[] = [
     description:
       "A small kitchen kept calm: full-height oak fronts, one dark worktop, and a round table where the daylight lands.",
     image: "/images/Projects/Project3.jpg",
-    drawing: "/images/Projects/Project3-drawing.webp",
+    drawing: "/images/Projects/Project3-sketch.webp",
     alt: "Oak kitchen with a black worktop and a round table by the window",
     details: [
       { x: 12, y: 72, zoom: 2.0, alt: "Round table and black chairs by the window" },
@@ -74,7 +74,7 @@ export const projects: Project[] = [
     description:
       "An outdoor room for evenings. Stone, timber and a fire at the far end hold a long table together under the trees.",
     image: "/images/Projects/Project4.jpg",
-    drawing: "/images/Projects/Project4-drawing.webp",
+    drawing: "/images/Projects/Project4-sketch.webp",
     alt: "Stone terrace at dusk with a long timber table and an outdoor fireplace",
     details: [
       { x: 80, y: 38, zoom: 2.0, alt: "Outdoor fireplace with stacked firewood" },
